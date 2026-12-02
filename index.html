@@ -1,338 +1,197 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>OGNEV SYSTEMS — Автоматизация бизнеса</title>
-<meta name="description" content="Внедряем автоматизацию в бизнес-процессы за 30 дней. CRM, RPA, чат-боты, интеграции.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@700;800;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-<style>
-:root{
-  --fire:#FF4B1F; --amber:#FFB800; --dark:#1A1A1A; --surface:#2E2E38;
-  --light:#F5F5F7; --text:#5A5A66; --white:#fff;
-  --grad:linear-gradient(135deg,#FF4B1F 0%,#FFB800 100%);
-}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{font-family:'Inter',system-ui,sans-serif;background:var(--dark);color:var(--white);line-height:1.6;overflow-x:hidden}
-h1,h2,h3{font-family:'Montserrat',sans-serif;line-height:1.15;letter-spacing:-.02em}
-.container{max-width:1180px;margin:0 auto;padding:0 24px}
-.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Огнев Артём Алексеевич — Разработка Telegram Mini Apps</title>
+    <style>
+        :root {
+            --bg-main: #0b0c0e;
+            --bg-card: #14161a;
+            --bg-card-hover: #1b1e24;
+            --accent: #f5b800;
+            --accent-hover: #ffca28;
+            --text-main: #ffffff;
+            --text-muted: #9ca3af;
+            --border: #262a33;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        body { background-color: var(--bg-main); color: var(--text-main); line-height: 1.6; overflow-x: hidden; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+        
+        /* Шапка */
+        header { padding: 24px 0; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-weight: 700; font-size: 18px; letter-spacing: 0.5px; }
+        .logo span { color: var(--accent); }
+        .btn-tg { background: var(--accent); color: #000; padding: 10px 20px; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 14px; transition: 0.2s; display: inline-flex; align-items: center; gap: 8px; }
+        .btn-tg:hover { background: var(--accent-hover); transform: translateY(-2px); }
 
-/* NAV */
-nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 0;transition:.3s;background:rgba(26,26,26,.6);backdrop-filter:blur(12px)}
-nav.scrolled{padding:12px 0;background:rgba(26,26,26,.92);box-shadow:0 4px 30px rgba(0,0,0,.4)}
-.nav-inner{display:flex;align-items:center;justify-content:space-between}
-.logo{display:flex;align-items:center;gap:10px;font-family:'Montserrat';font-weight:900;font-size:20px;letter-spacing:-.5px;color:var(--white);text-decoration:none}
-.logo svg{width:34px;height:34px}
-.logo small{font-weight:700;font-size:11px;color:var(--amber);letter-spacing:2px;display:block}
-.menu{display:flex;gap:32px;list-style:none}
-.menu a{color:#ddd;text-decoration:none;font-size:15px;font-weight:500;transition:.2s}
-.menu a:hover{color:var(--fire)}
-.btn{display:inline-block;padding:14px 28px;border-radius:10px;font-weight:600;font-size:15px;text-decoration:none;transition:.25s;border:none;cursor:pointer;font-family:'Inter'}
-.btn-primary{background:var(--grad);color:var(--white);box-shadow:0 8px 30px rgba(255,75,31,.35)}
-.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(255,75,31,.5)}
-.btn-ghost{background:transparent;color:var(--white);border:1.5px solid rgba(255,255,255,.2)}
-.btn-ghost:hover{border-color:var(--fire);color:var(--fire)}
-.burger{display:none;background:none;border:none;color:var(--white);font-size:26px;cursor:pointer}
+        /* Первый экран */
+        .hero { padding: 80px 0 60px; text-align: center; }
+        .badge { display: inline-block; background: rgba(245, 184, 0, 0.12); color: var(--accent); border: 1px solid rgba(245, 184, 0, 0.3); padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 500; margin-bottom: 20px; }
+        .hero h1 { font-size: clamp(32px, 5vw, 52px); font-weight: 800; line-height: 1.15; margin-bottom: 20px; }
+        .hero h1 span { color: var(--accent); }
+        .hero p { color: var(--text-muted); font-size: 18px; max-width: 680px; margin: 0 auto 36px; }
 
-/* HERO */
-.hero{min-height:100vh;display:flex;align-items:center;padding:120px 0 80px;position:relative;overflow:hidden}
-.hero::before{content:'';position:absolute;top:-20%;right:-10%;width:700px;height:700px;background:radial-gradient(circle,rgba(255,75,31,.25) 0%,transparent 65%);filter:blur(40px);animation:float 8s ease-in-out infinite}
-.hero::after{content:'';position:absolute;bottom:-20%;left:-15%;width:600px;height:600px;background:radial-gradient(circle,rgba(255,184,0,.15) 0%,transparent 65%);filter:blur(50px);animation:float 10s ease-in-out infinite reverse}
-@keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(30px,-30px)}}
-.hero-content{position:relative;z-index:2;max-width:820px}
-.badge{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:100px;background:rgba(255,75,31,.12);border:1px solid rgba(255,75,31,.35);font-size:13px;font-weight:600;color:var(--amber);margin-bottom:28px}
-.badge::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--fire);box-shadow:0 0 12px var(--fire);animation:pulse 2s infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
-.hero h1{font-size:clamp(38px,6vw,68px);font-weight:900;margin-bottom:24px}
-.hero p{font-size:clamp(17px,2vw,21px);color:#b8b8c0;max-width:600px;margin-bottom:40px}
-.hero-btns{display:flex;gap:16px;flex-wrap:wrap}
+        /* Секции */
+        section { padding: 60px 0; }
+        .section-title { font-size: 28px; font-weight: 700; margin-bottom: 12px; }
+        .section-sub { color: var(--text-muted); margin-bottom: 40px; }
 
-/* SECTIONS */
-section{padding:100px 0;position:relative}
-.sec-head{text-align:center;max-width:720px;margin:0 auto 60px}
-.sec-tag{font-family:'Space Grotesk';font-size:13px;font-weight:700;letter-spacing:3px;color:var(--fire);text-transform:uppercase;margin-bottom:16px;display:block}
-.sec-head h2{font-size:clamp(30px,4vw,46px);font-weight:800;margin-bottom:18px}
-.sec-head p{color:#9a9aa5;font-size:17px}
+        /* Сетка проектов */
+        .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
+        .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 18px; padding: 28px; transition: 0.3s; display: flex; flex-direction: column; justify-content: space-between; }
+        .card:hover { border-color: var(--accent); background: var(--bg-card-hover); transform: translateY(-4px); }
+        .card-tag { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: var(--accent); font-weight: 700; margin-bottom: 10px; }
+        .card h3 { font-size: 22px; margin-bottom: 12px; }
+        .card p { color: var(--text-muted); font-size: 15px; margin-bottom: 20px; }
+        .features { list-style: none; margin-bottom: 24px; }
+        .features li { font-size: 14px; color: #d1d5db; margin-bottom: 8px; padding-left: 18px; position: relative; }
+        .features li::before { content: "•"; color: var(--accent); position: absolute; left: 0; font-weight: bold; }
+        .card-actions { display: flex; gap: 12px; }
+        .btn-outline { border: 1px solid var(--border); color: var(--text-main); padding: 10px 16px; border-radius: 10px; text-decoration: none; font-size: 14px; font-weight: 500; transition: 0.2s; cursor: pointer; background: transparent; flex: 1; text-align: center; }
+        .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+        /* Преимущества */
+        .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+        .step-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 24px; }
+        .step-num { color: var(--accent); font-size: 24px; font-weight: 800; margin-bottom: 8px; }
 
-/* PROBLEMS */
-.problems{background:var(--light);color:var(--dark)}
-.problems .sec-head p{color:var(--text)}
-.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
-.p-card{background:var(--white);padding:32px 24px;border-radius:16px;border:1px solid #e8e8ee;transition:.3s}
-.p-card:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(0,0,0,.08);border-color:var(--fire)}
-.p-icon{font-size:34px;margin-bottom:18px;display:block}
-.p-card h3{font-size:18px;margin-bottom:10px;color:var(--dark)}
-.p-card p{color:var(--text);font-size:14px}
+        /* Модальное окно */
+        .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); backdrop-filter: blur(5px); z-index: 100; align-items: center; justify-content: center; padding: 20px; }
+        .modal.active { display: flex; }
+        .modal-content { background: var(--bg-card); border: 1px solid var(--border); border-radius: 18px; max-width: 500px; width: 100%; padding: 28px; position: relative; }
+        .close-btn { position: absolute; top: 18px; right: 20px; background: none; border: none; color: var(--text-muted); font-size: 24px; cursor: pointer; }
+        .modal-content h3 { margin-bottom: 12px; color: var(--accent); }
+        .modal-content p { color: #d1d5db; font-size: 15px; margin-bottom: 20px; }
 
-/* SERVICES */
-.services{background:var(--dark)}
-.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.s-card{background:var(--surface);padding:36px 28px;border-radius:18px;border:1px solid rgba(255,255,255,.06);transition:.3s;position:relative;overflow:hidden}
-.s-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad);transform:scaleX(0);transform-origin:left;transition:.4s}
-.s-card:hover{transform:translateY(-6px);border-color:rgba(255,75,31,.4);background:#33333f}
-.s-card:hover::before{transform:scaleX(1)}
-.s-num{font-family:'Space Grotesk';font-size:14px;font-weight:700;color:var(--fire);margin-bottom:16px}
-.s-card h3{font-size:20px;margin-bottom:12px}
-.s-card p{color:#9a9aa5;font-size:15px}
-
-/* STATS */
-.stats{background:var(--grad);color:var(--white);padding:80px 0}
-.grid-4.stat-grid{text-align:center}
-.stat-num{font-family:'Space Grotesk';font-size:clamp(38px,5vw,54px);font-weight:700;display:block;margin-bottom:8px}
-.stat-label{font-size:15px;opacity:.95;font-weight:500}
-
-/* PROCESS */
-.process{background:var(--light);color:var(--dark)}
-.process .sec-head p{color:var(--text)}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;position:relative}
-.step{background:var(--white);padding:32px 24px;border-radius:16px;border:1px solid #e8e8ee;position:relative;transition:.3s}
-.step:hover{border-color:var(--fire);transform:translateY(-4px);box-shadow:0 16px 32px rgba(0,0,0,.08)}
-.step-num{width:46px;height:46px;border-radius:12px;background:var(--grad);color:var(--white);font-family:'Space Grotesk';font-weight:700;font-size:20px;display:flex;align-items:center;justify-content:center;margin-bottom:20px}
-.step h3{font-size:18px;margin-bottom:10px}
-.step p{color:var(--text);font-size:14px}
-
-/* CTA */
-.cta{background:var(--dark);text-align:center}
-.cta-box{background:linear-gradient(135deg,#2a1210 0%,#1f1a12 100%);border:1px solid rgba(255,75,31,.3);border-radius:24px;padding:70px 40px;max-width:820px;margin:0 auto;position:relative;overflow:hidden}
-.cta-box::before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:400px;height:400px;background:radial-gradient(circle,rgba(255,75,31,.3),transparent 70%);filter:blur(40px)}
-.cta-box > *{position:relative;z-index:2}
-.cta h2{font-size:clamp(28px,4vw,42px);margin-bottom:16px;font-weight:800}
-.cta p{color:#b8b8c0;font-size:17px;margin-bottom:32px;max-width:520px;margin-left:auto;margin-right:auto}
-.form{display:flex;gap:12px;max-width:520px;margin:0 auto;flex-wrap:wrap}
-.form input{flex:1;min-width:220px;padding:16px 20px;border-radius:10px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.05);color:var(--white);font-size:15px;font-family:'Inter'}
-.form input:focus{outline:none;border-color:var(--fire);background:rgba(255,255,255,.08)}
-.form input::placeholder{color:#7a7a85}
-.form button{flex:none}
-
-/* FOOTER */
-footer{background:#121212;padding:60px 0 30px;border-top:1px solid rgba(255,255,255,.06)}
-.foot-top{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;margin-bottom:40px}
-.foot-brand{max-width:300px}
-.foot-brand p{color:#7a7a85;font-size:14px;margin-top:14px}
-.foot-cols{display:flex;gap:60px;flex-wrap:wrap}
-.foot-col h4{font-family:'Montserrat';font-size:14px;margin-bottom:16px;text-transform:uppercase;letter-spacing:1px;color:var(--amber)}
-.foot-col a{display:block;color:#9a9aa5;text-decoration:none;font-size:14px;margin-bottom:10px;transition:.2s}
-.foot-col a:hover{color:var(--fire)}
-.foot-bottom{border-top:1px solid rgba(255,255,255,.06);padding-top:24px;text-align:center;color:#5a5a66;font-size:13px}
-
-/* ANIMATIONS */
-.reveal{opacity:0;transform:translateY(30px);transition:.7s cubic-bezier(.2,.8,.2,1)}
-.reveal.in{opacity:1;transform:translateY(0)}
-
-/* RESPONSIVE */
-@media(max-width:900px){
-  .menu{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:rgba(26,26,26,.98);padding:24px;gap:18px;border-top:1px solid rgba(255,255,255,.08)}
-  .menu.open{display:flex}
-  .burger{display:block}
-  .grid-4,.grid-3,.steps{grid-template-columns:1fr 1fr}
-}
-@media(max-width:600px){
-  .grid-4,.grid-3,.steps{grid-template-columns:1fr}
-  section{padding:70px 0}
-  .hero{padding:100px 0 60px}
-  .form{flex-direction:column}
-  .form button{width:100%}
-  .foot-cols{gap:32px}
-}
-</style>
+        footer { border-top: 1px solid var(--border); padding: 30px 0; text-align: center; color: var(--text-muted); font-size: 14px; margin-top: 40px; }
+    </style>
 </head>
 <body>
 
-<!-- NAV -->
-<nav id="nav">
-  <div class="container nav-inner">
-    <a href="#" class="logo">
-      <svg viewBox="0 0 40 40" fill="none">
-        <circle cx="20" cy="20" r="15" stroke="url(#g1)" stroke-width="3.5"/>
-        <rect x="20" y="4" width="5" height="5" rx="1" fill="#FF4B1F"/>
-        <rect x="26" y="7" width="4" height="4" rx="1" fill="#FF7A1F"/>
-        <rect x="28" y="12" width="3" height="3" rx="1" fill="#FFB800"/>
-        <defs><linearGradient id="g1" x1="0" y1="0" x2="40" y2="40">
-          <stop stop-color="#FF4B1F"/><stop offset="1" stop-color="#FFB800"/>
-        </linearGradient></defs>
-      </svg>
-      <span>OGNEV<small>SYSTEMS</small></span>
-    </a>
-    <ul class="menu" id="menu">
-      <li><a href="#problems">Проблемы</a></li>
-      <li><a href="#services">Решения</a></li>
-      <li><a href="#process">Процесс</a></li>
-      <li><a href="#contact">Контакты</a></li>
-    </ul>
-    <a href="#contact" class="btn btn-primary" style="display:none">Аудит</a>
-    <a href="#contact" class="btn btn-primary" id="navBtn">Бесплатный аудит</a>
-    <button class="burger" id="burger" aria-label="Меню">☰</button>
-  </div>
-</nav>
+<div class="container">
+    <header>
+        <div class="logo">ОГНЕВ <span>АРТЁМ</span></div>
+        <a href="https://t.me" target="_blank" class="btn-tg">Написать в Telegram</a>
+    </header>
 
-<!-- HERO -->
-<header class="hero">
-  <div class="container hero-content">
-    <div class="badge">Внедрение автоматизации за 30 дней</div>
-    <h1>Автоматизируем рутину — <span class="grad-text">освобождаем время</span> для роста</h1>
-    <p>OGNEV SYSTEMS внедряет автоматизацию в бизнес-процессы. Без хаоса. Без лишних затрат. Только измеримый результат.</p>
-    <div class="hero-btns">
-      <a href="#contact" class="btn btn-primary">Получить бесплатный аудит →</a>
-      <a href="#services" class="btn btn-ghost">Наши решения</a>
-    </div>
-  </div>
-</header>
+    <section class="hero">
+        <div class="badge">Telegram Mini Apps • Автоматизация бизнеса</div>
+        <h1>Создаю цифровые продукты, которые <span>экономят время и растят продажи</span></h1>
+        <p>Огнев Артём Алексеевич — разработчик веб-приложений внутри Telegram. Внедряю витрины товаров, ИИ-консультантов и трекеры процессов в связке с Google Таблицами за 24–48 часов.</p>
+        <a href="https://t.me" target="_blank" class="btn-tg">Обсудить проект — @temaogg</a>
+    </section>
 
-<!-- PROBLEMS -->
-<section class="problems" id="problems">
-  <div class="container">
-    <div class="sec-head reveal">
-      <span class="sec-tag">Проблема</span>
-      <h2>Знакомо?</h2>
-      <p>Каждый день бизнес теряет деньги на рутине, ошибках и медленных процессах.</p>
-    </div>
-    <div class="grid-4">
-      <div class="p-card reveal"><span class="p-icon">🔁</span><h3>Рутина съедает день</h3><p>Сотрудники тратят до 60% времени на повторяющиеся задачи.</p></div>
-      <div class="p-card reveal"><span class="p-icon">❌</span><h3>Ошибки из-за ручного труда</h3><p>Человеческий фактор стоит дорого: штрафы, переделки, потерянные клиенты.</p></div>
-      <div class="p-card reveal"><span class="p-icon">⏳</span><h3>Потеря времени</h3><p>Процессы тормозят рост — вы не успеваете за конкурентами.</p></div>
-      <div class="p-card reveal"><span class="p-icon">💸</span><h3>Дорогие операции</h3><p>Ручной труд масштабируется только наймом — а это новые расходы.</p></div>
-    </div>
-  </div>
-</section>
+    <section id="projects">
+        <h2 class="section-title">Реализованные проекты</h2>
+        <p class="section-sub">Готовые решения для автоматизации работы с клиентами и управления процессами</p>
 
-<!-- SERVICES -->
-<section class="services" id="services">
-  <div class="container">
-    <div class="sec-head reveal">
-      <span class="sec-tag">Решения</span>
-      <h2>Что мы <span class="grad-text">автоматизируем</span></h2>
-      <p>Полный спектр — от CRM до AI-ассистентов и софт-роботов.</p>
-    </div>
-    <div class="grid-3">
-      <div class="s-card reveal"><div class="s-num">01</div><h3>CRM-автоматизация</h3><p>Продажи без ручного ввода. Лиды, воронка, напоминания — всё работает само.</p></div>
-      <div class="s-card reveal"><div class="s-num">02</div><h3>Интеграции API / no-code</h3><p>Связываем сервисы в единую систему. Данные текут автоматически.</p></div>
-      <div class="s-card reveal"><div class="s-num">03</div><h3>Чат-боты и AI-ассистенты</h3><p>Поддержка 24/7, квалификация лидов, ответы на вопросы клиентов.</p></div>
-      <div class="s-card reveal"><div class="s-num">04</div><h3>Документооборот</h3><p>Договоры и счета создаются сами. Подписание и архивирование — автоматически.</p></div>
-      <div class="s-card reveal"><div class="s-num">05</div><h3>RPA-роботы</h3><p>Софт-роботы делают рутину за людей: перенос данных, отчёты, сверки.</p></div>
-      <div class="s-card reveal"><div class="s-num">06</div><h3>Аудит и стратегия</h3><p>Карта процессов, точки роста и план внедрения с приоритетами.</p></div>
-    </div>
-  </div>
-</section>
+        <div class="projects-grid">
+            <!-- Проект 1: AUTO ZAO -->
+            <div class="card">
+                <div>
+                    <div class="card-tag">E-Commerce & Auto • Mini App</div>
+                    <h3>AUTO ZAO</h3>
+                    <p>Интерактивная витрина автомобилей с умным подбором и мгновенной передачей заявок менеджеру.</p>
+                    <ul class="features">
+                        <li>Живой поиск и фильтрация по каталогу наличия</li>
+                        <li>Встроенный ИИ-квиз (подбор по бюджету и Trade-in)</li>
+                        <li>Управление базой через простые Google Таблицы</li>
+                    </ul>
+                </div>
+                <div class="card-actions">
+                    <button class="btn-outline" onclick="openModal('AUTO ZAO', 'Полноценное приложение внутри Telegram для автосалонов и магазинов. Владелец обновляет цены и наличие в обычной Google Таблице, а клиент за 30 секунд подбирает вариант через ИИ-ассистента и отправляет готовую заявку менеджеру.')">Подробнее</button>
+                    <a href="https://t.me" target="_blank" class="btn-tg">Заказать аналог</a>
+                </div>
+            </div>
 
-<!-- STATS -->
-<section class="stats">
-  <div class="container">
-    <div class="grid-4 stat-grid">
-      <div class="reveal"><span class="stat-num">1200+</span><span class="stat-label">часов сэкономлено клиентам</span></div>
-      <div class="reveal"><span class="stat-num">−40%</span><span class="stat-label">операционных расходов</span></div>
-      <div class="reveal"><span class="stat-num">30</span><span class="stat-label">дней — средний срок внедрения</span></div>
-      <div class="reveal"><span class="stat-num">98%</span><span class="stat-label">клиентов продлевают сопровождение</span></div>
-    </div>
-  </div>
-</section>
+            <!-- Проект 2: CAR TRACK -->
+            <div class="card">
+                <div>
+                    <div class="card-tag">Логистика и Сервис • Mini App</div>
+                    <h3>CAR TRACK</h3>
+                    <p>Система отслеживания этапов доставки и статуса заказов по VIN-коду для снижения нагрузки на менеджеров.</p>
+                    <ul class="features">
+                        <li>Пошаговый визуальный прогресс-бар (6 этапов логистики)</li>
+                        <li>Автоматическая подгрузка данных по VIN-номеру</li>
+                        <li>Просмотр фотоотчётов с каждого этапа проверки</li>
+                    </ul>
+                </div>
+                <div class="card-actions">
+                    <button class="btn-outline" onclick="openModal('CAR TRACK', 'Решение для компаний, работающих с доставкой и предзаказами. Клиент вводит свой VIN или номер заказа и видит актуальный статус, прогресс в процентах и фотоотчёты без постоянных звонков менеджеру.')">Подробнее</button>
+                    <a href="https://t.me" target="_blank" class="btn-tg">Заказать аналог</a>
+                </div>
+            </div>
 
-<!-- PROCESS -->
-<section class="process" id="process">
-  <div class="container">
-    <div class="sec-head reveal">
-      <span class="sec-tag">Процесс</span>
-      <h2>Как мы работаем</h2>
-      <p>Четыре шага от аудита до работающей системы.</p>
-    </div>
-    <div class="steps">
-      <div class="step reveal"><div class="step-num">1</div><h3>Аудит</h3><p>Изучаем процессы, находим точки роста и узкие места.</p></div>
-      <div class="step reveal"><div class="step-num">2</div><h3>Проектирование</h3><p>Строим схему автоматизации с приоритетами и сроками.</p></div>
-      <div class="step reveal"><div class="step-num">3</div><h3>Внедрение</h3><p>Настраиваем интеграции, роботов и ботов. Тестируем.</p></div>
-      <div class="step reveal"><div class="step-num">4</div><h3>Поддержка</h3><p>Сопровождаем, обучаем команду, оптимизируем.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- CTA -->
-<section class="cta" id="contact">
-  <div class="container">
-    <div class="cta-box reveal">
-      <h2>Готовы сэкономить <span class="grad-text">сотни часов</span>?</h2>
-      <p>Оставьте заявку — проведём бесплатный аудит и покажем, что можно автоматизировать уже завтра.</p>
-      <form class="form" onsubmit="handleSubmit(event)">
-        <input type="text" placeholder="Ваше имя" required>
-        <input type="tel" placeholder="Телефон или Telegram" required>
-        <button type="submit" class="btn btn-primary">Отправить</button>
-      </form>
-      <p id="formMsg" style="margin-top:20px;font-weight:600;color:var(--amber);display:none">✓ Заявка отправлена! Свяжемся в течение 2 часов.</p>
-    </div>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer>
-  <div class="container">
-    <div class="foot-top">
-      <div class="foot-brand">
-        <a href="#" class="logo">
-          <svg viewBox="0 0 40 40" fill="none" style="width:34px;height:34px">
-            <circle cx="20" cy="20" r="15" stroke="url(#g2)" stroke-width="3.5"/>
-            <rect x="20" y="4" width="5" height="5" rx="1" fill="#FF4B1F"/>
-            <rect x="26" y="7" width="4" height="4" rx="1" fill="#FF7A1F"/>
-            <rect x="28" y="12" width="3" height="3" rx="1" fill="#FFB800"/>
-            <defs><linearGradient id="g2" x1="0" y1="0" x2="40" y2="40">
-              <stop stop-color="#FF4B1F"/><stop offset="1" stop-color="#FFB800"/>
-            </linearGradient></defs>
-          </svg>
-          <span>OGNEV<small>SYSTEMS</small></span>
-        </a>
-        <p>Зажигаем бизнес. Автоматизируем рутину.</p>
-      </div>
-      <div class="foot-cols">
-        <div class="foot-col">
-          <h4>Услуги</h4>
-          <a href="#services">CRM-автоматизация</a>
-          <a href="#services">Интеграции</a>
-          <a href="#services">Чат-боты</a>
-          <a href="#services">RPA-роботы</a>
+            <!-- Проект 3: Финансовый трекер -->
+            <div class="card">
+                <div>
+                    <div class="card-tag">Бизнес-аналитика • Mini App</div>
+                    <h3>Pocket Finance</h3>
+                    <p>Карманный дашборд учёта доходов, расходов и чистой прибыли для предпринимателей прямо в Telegram.</p>
+                    <ul class="features">
+                        <li>Внесение финансовых операций за 5 секунд с телефона</li>
+                        <li>Автоматическая генерация отчётов за неделю и месяц</li>
+                        <li>Замена громоздких CRM и сложных таблиц</li>
+                    </ul>
+                </div>
+                <div class="card-actions">
+                    <button class="btn-outline" onclick="openModal('Pocket Finance', 'Минималистичный инструмент для владельцев малого бизнеса. Позволяет фиксировать приходы и расходы на ходу и в один клик получать сводный отчёт по чистой прибыли за любой период.')">Подробнее</button>
+                    <a href="https://t.me" target="_blank" class="btn-tg">Заказать аналог</a>
+                </div>
+            </div>
         </div>
-        <div class="foot-col">
-          <h4>Компания</h4>
-          <a href="#process">Как работаем</a>
-          <a href="#contact">Контакты</a>
+    </section>
+
+    <section>
+        <h2 class="section-title">Формат работы</h2>
+        <p class="section-sub">Без затяжных согласований и лишней бюрократии</p>
+        <div class="steps-grid">
+            <div class="step-box">
+                <div class="step-num">01</div>
+                <h4>Разбор задачи</h4>
+                <p style="color: var(--text-muted); font-size: 14px; margin-top: 6px;">Выявляем узкое место в вашем бизнесе, где теряются заявки или время.</p>
+            </div>
+            <div class="step-box">
+                <div class="step-num">02</div>
+                <h4>Прототип за 24–48 часов</h4>
+                <p style="color: var(--text-muted); font-size: 14px; margin-top: 6px;">Собираю рабочую версию приложения под ваш бренд и подключаю таблицы.</p>
+            </div>
+            <div class="step-box">
+                <div class="step-num">03</div>
+                <h4>Запуск и передача</h4>
+                <p style="color: var(--text-muted); font-size: 14px; margin-top: 6px;">Тестируете готовый продукт на реальных клиентах и получаете полный доступ.</p>
+            </div>
         </div>
-        <div class="foot-col">
-          <h4>Связь</h4>
-          <a href="mailto:hello@ognevsystems.com">hello@ognevsystems.com</a>
-          <a href="tel:+70000000000">+7 (___) ___-__-__</a>
-          <a href="#">Telegram</a>
-          <a href="#">VK</a>
-        </div>
-      </div>
+    </section>
+
+    <footer>
+        © 2026 Огнев Артём Алексеевич • Связь в Telegram: <a href="https://t.me" style="color: var(--accent); text-decoration: none;">@temaogg</a>
+    </footer>
+</div>
+
+<div class="modal" id="infoModal">
+    <div class="modal-content">
+        <button class="close-btn" onclick="closeModal()">&times;</button>
+        <h3 id="modalTitle">Заголовок</h3>
+        <p id="modalDesc">Описание</p>
+        <a href="https://t.me" target="_blank" class="btn-tg" style="width: 100%; justify-content: center;">Обсудить внедрение в Telegram</a>
     </div>
-    <div class="foot-bottom">© 2025 OGNEV SYSTEMS. Все права защищены.</div>
-  </div>
-</footer>
+</div>
 
 <script>
-// Sticky nav
-const nav = document.getElementById('nav');
-window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 40));
-
-// Burger
-const burger = document.getElementById('burger');
-const menu = document.getElementById('menu');
-burger.addEventListener('click', () => menu.classList.toggle('open'));
-menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('open')));
-
-// Scroll reveal
-const io = new IntersectionObserver(entries => {
-  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-}, { threshold: 0.15 });
-document.querySelectorAll('.reveal').forEach((el, i) => {
-  el.style.transitionDelay = (i % 4) * 0.08 + 's';
-  io.observe(el);
-});
-
-// Form
-function handleSubmit(e) {
-  e.preventDefault();
-  document.getElementById('formMsg').style.display = 'block';
-  e.target.reset();
-}
+    function openModal(title, desc) {
+        document.getElementById('modalTitle').innerText = title;
+        document.getElementById('modalDesc').innerText = desc;
+        document.getElementById('infoModal').classList.add('active');
+    }
+    function closeModal() {
+        document.getElementById('infoModal').classList.remove('active');
+    }
+    window.onclick = function(e) {
+        if (e.target === document.getElementById('infoModal')) closeModal();
+    }
 </script>
+
 </body>
 </html>
